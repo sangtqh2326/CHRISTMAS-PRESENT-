@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quà Giáng Sinh từ Mèo bý ẵn 🎄🐾</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Baloo 2 & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        snow: '#FFFDF7',
+                        xmasRed: '#C62828',
+                        xmasRedDark: '#8E0000',
+                        pineGreen: '#1B5E20',
+                        pineGreenLight: '#2E7D32',
+                        xmasGold: '#F9A825',
+                        warmCream: '#FFF8E7',
+                    },
+                    fontFamily: {
+                        heading: ['"Baloo 2"', 'cursive'],
+                        body: ['"Quicksand"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDF7;
+            font-family: 'Quicksand', sans-serif;
+            color: #3E2723;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Baloo 2', cursive;
+        }
+
+        /* Hiệu ứng tuyết rơi nền */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Hiệu ứng pháo giấy */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Hiệu ứng lơ lửng nhẹ cho Mèo bý ẵn */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        /* Hiệu ứng lấp lánh cho thiệp chúc mừng */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .sparkle-star {
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        .sparkle-delay-1 { animation-delay: 0.5s; }
+        .sparkle-delay-2 { animation-delay: 1s; }
+        .sparkle-delay-3 { animation-delay: 1.5s; }
+
+        /* Hiệu ứng chuyển màn hình mượt mà */
+        .fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Hiệu ứng mở thẻ quà */
+        .gift-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s ease-out, opacity 0.4s ease-out;
+            opacity: 0;
+        }
+        .gift-card.open .gift-content {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        .gift-content-inner {
+            overflow: hidden;
+        }
+
+        /* Viền sọc Giáng sinh cho thiệp */
+        .candy-cane-border {
+            background: repeating-linear-gradient(
+                45deg,
+                #C62828,
+                #C62828 12px,
+                #FFFDF7 12px,
+                #FFFDF7 24px,
+                #1B5E20 24px,
+                #1B5E20 36px,
+                #FFFDF7 36px,
+                #FFFDF7 48px
+            );
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-xmasRed/20 selection:text-xmasRed">
+
+    <!-- Canvas Tuyết Rơi & Pháo Giấy -->
+    <canvas id="snow-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ========================================================= -->
+    <!-- MÀN HÌNH 1: KHẢO SÁT XƯNG HÔ (THIỆP BÍ MẬT)               -->
+    <!-- ========================================================= -->
+    <main id="screen-survey" class="relative z-10 min-h-screen flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-lg candy-cane-border p-1.5 rounded-3xl shadow-2xl fade-in-up">
+            <div class="bg-snow rounded-[20px] p-6 sm:p-8 text-center relative overflow-hidden">
+                
+                <!-- Trang trí góc -->
+                <div class="absolute -top-6 -left-6 w-20 h-20 bg-xmasGold/10 rounded-full blur-xl"></div>
+                <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-xmasRed/10 rounded-full blur-xl"></div>
+
+                <!-- Biểu tượng Mèo bý ẵn đội nón Noel (SVG) -->
+                <div class="flex justify-center mb-3">
+                    <div class="w-28 h-28 animate-float">
+                        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-md">
+                            <!-- Nón Noel -->
+                            <path d="M35 42 C45 10, 82 10, 95 36 C82 32, 65 36, 35 42 Z" fill="#C62828"/>
+                            <circle cx="96" cy="36" r="7" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1.5"/>
+                            <!-- Tai mèo -->
+                            <path d="M32 54 L26 32 L48 44 Z" fill="#FFE0B2" stroke="#5D4037" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M88 54 L94 32 L72 44 Z" fill="#FFE0B2" stroke="#5D4037" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M33 48 L30 37 L42 44 Z" fill="#FFAB91"/>
+                            <path d="M87 48 L90 37 L78 44 Z" fill="#FFAB91"/>
+                            <!-- Mặt mèo -->
+                            <ellipse cx="60" cy="72" rx="34" ry="29" fill="#FFE0B2" stroke="#5D4037" stroke-width="2.5"/>
+                            <!-- Viền trắng nón Noel -->
+                            <rect x="28" y="38" width="64" height="12" rx="6" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1.5"/>
+                            <!-- Má hồng -->
+                            <ellipse cx="38" cy="76" rx="5.5" ry="3.5" fill="#FF8A80" opacity="0.65"/>
+                            <ellipse cx="82" cy="76" rx="5.5" ry="3.5" fill="#FF8A80" opacity="0.65"/>
+                            <!-- Mắt long lanh -->
+                            <circle cx="46" cy="68" r="4.5" fill="#3E2723"/>
+                            <circle cx="47.5" cy="66.5" r="1.5" fill="#FFFFFF"/>
+                            <circle cx="74" cy="68" r="4.5" fill="#3E2723"/>
+                            <circle cx="75.5" cy="66.5" r="1.5" fill="#FFFFFF"/>
+                            <!-- Mũi & Miệng mèo (:3) -->
+                            <polygon points="57,74 63,74 60,77" fill="#E57373"/>
+                            <path d="M53 79 Q56.5 83 60 79 Q63.5 83 67 79" stroke="#5D4037" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                            <!-- Râu mèo -->
+                            <path d="M22 70 L32 72 M21 77 L31 77" stroke="#5D4037" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M98 70 L88 72 M99 77 L89 77" stroke="#5D4037" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Khăn choàng đỏ -->
+                            <path d="M36 96 Q60 106 84 96 Q80 104 60 105 Q40 104 36 96 Z" fill="#1B5E20"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Tiêu đề -->
+                <span class="inline-block px-3 py-1 rounded-full bg-xmasRed/10 text-xmasRed font-bold text-xs tracking-wider uppercase mb-2">
+                    🎄 Hộp quà bí mật • UMP 🎄
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-xmasRed leading-tight mb-2">
+                    Meow! Chào mừng bạn đến với món quà từ Mèo bý ẵn 🎄🐾
+                </h1>
+                <p class="text-sm sm:text-base text-stone-600 mb-6">
+                    Cho Mèo hỏi nhẹ 2 câu để xưng hô cho thật chuẩn trước khi mở quà nha!
+                </p>
+
+                <!-- Câu hỏi 1: Giới tính -->
+                <div class="mb-5 text-left">
+                    <label class="block text-sm font-bold text-pineGreen mb-2.5 pl-1">
+                        1. Bạn là...
+                    </label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" data-group="gender" data-value="male"
+                            class="survey-btn group flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-stone-200 bg-white font-bold text-stone-700 hover:border-xmasRed/50 hover:bg-xmasRed/5 transition-all duration-200 shadow-sm active:scale-95">
+                            <span class="text-xl group-hover:scale-110 transition-transform">👦</span>
+                            <span>Nam</span>
+                        </button>
+                        <button type="button" data-group="gender" data-value="female"
+                            class="survey-btn group flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-stone-200 bg-white font-bold text-stone-700 hover:border-xmasRed/50 hover:bg-xmasRed/5 transition-all duration-200 shadow-sm active:scale-95">
+                            <span class="text-xl group-hover:scale-110 transition-transform">👧</span>
+                            <span>Nữ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Câu hỏi 2: Khóa Y26 -->
+                <div class="mb-7 text-left">
+                    <label class="block text-sm font-bold text-pineGreen mb-2.5 pl-1">
+                        2. Bạn có phải là Y26 không?
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" data-group="batch" data-value="y26"
+                            class="survey-btn group flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-stone-200 bg-white font-bold text-stone-700 hover:border-pineGreen/50 hover:bg-pineGreen/5 transition-all duration-200 shadow-sm active:scale-95">
+                            <span class="text-xl group-hover:scale-110 transition-transform">🎓</span>
+                            <span>Đúng rồi, Y26 đây!</span>
+                        </button>
+                        <button type="button" data-group="batch" data-value="senior"
+                            class="survey-btn group flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-stone-200 bg-white font-bold text-stone-700 hover:border-pineGreen/50 hover:bg-pineGreen/5 transition-all duration-200 shadow-sm active:scale-95">
+                            <span class="text-xl group-hover:scale-110 transition-transform">✨</span>
+                            <span>Không, khóa trên nè</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nút Mở Quà -->
+                <button id="btn-open-gift" disabled
+                    class="w-full py-4 px-6 rounded-2xl font-heading text-xl font-bold text-white bg-stone-300 cursor-not-allowed transition-all duration-300 shadow-md flex items-center justify-center gap-2">
+                    <span>Mở quà ngay 🎁</span>
+                </button>
+                <p id="survey-hint" class="text-xs text-stone-400 mt-2.5">
+                    Hãy chọn đủ cả 2 câu ở trên để mở khóa hộp quà nhé!
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MÀN HÌNH 2: NỘI DUNG CHÍNH                                -->
+    <!-- ========================================================= -->
+    <div id="screen-main" class="hidden relative z-10 min-h-screen flex flex-col">
+        
+        <!-- Thanh Header nhỏ trên cùng -->
+        <header class="w-full max-w-4xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-full bg-xmasRed/10 border border-xmasRed/20 flex items-center justify-center text-xl shadow-sm">
+                    🐱
+                </div>
+                <div>
+                    <p class="font-heading font-extrabold text-xmasRed text-base sm:text-lg leading-tight">
+                        Mèo bý ẵn 🎄
+                    </p>
+                    <p class="text-xs text-stone-500 font-semibold">
+                        Hội Sinh viên UMP
+                    </p>
+                </div>
+            </div>
+
+            <button id="btn-change-pronoun" type="button"
+                class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm font-bold text-stone-600 hover:text-xmasRed hover:border-xmasRed/40 hover:bg-xmasRed/5 transition-all shadow-sm active:scale-95">
+                <span>🔄</span>
+                <span>Đổi xưng hô</span>
+            </button>
+        </header>
+
+        <!-- Nội dung chính -->
+        <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-4 sm:py-6 space-y-8">
+
+            <!-- PHẦN A: THIỆP CHÚC GIÁNG SINH -->
+            <section class="fade-in-up">
+                <div class="candy-cane-border p-1.5 rounded-3xl shadow-xl">
+                    <div class="bg-warmCream rounded-[20px] p-6 sm:p-8 text-center relative overflow-hidden">
+                        <!-- Ngôi sao lấp lánh trang trí -->
+                        <span class="sparkle-star absolute top-4 left-5 text-xmasGold text-lg">✨</span>
+                        <span class="sparkle-star sparkle-delay-1 absolute top-5 right-6 text-xmasGold text-base">⭐</span>
+                        <span class="sparkle-star sparkle-delay-2 absolute bottom-4 left-7 text-xmasRed/70 text-sm">❄️</span>
+                        <span class="sparkle-star sparkle-delay-3 absolute bottom-4 right-7 text-pineGreen/70 text-base">🎄</span>
+
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-xmasRed/10 text-xmasRed font-bold text-xs sm:text-sm mb-3">
+                            <span>💌</span>
+                            <span>Lời chúc Giáng sinh từ Mèo bý ẵn</span>
+                        </div>
+
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-xmasRed mb-4">
+                            Merry Christmas! 🎅🎄
+                        </h2>
+
+                        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-xmasGold/30 shadow-inner">
+                            <p id="greeting-text" class="text-base sm:text-lg text-stone-700 leading-relaxed font-semibold">
+                                <!-- Nội dung lời chúc sẽ được chèn tự động bằng JS -->
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHẦN B: HƯỚNG DẪN SỬ DỤNG 6 MÓN QUÀ -->
+            <section class="fade-in-up" style="animation-delay: 0.15s;">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-pineGreen mb-2">
+                        🎁 Hướng Dẫn Sử Dụng Quà 🎁
+                    </h2>
+                    <p class="text-sm sm:text-base text-stone-600">
+                        Bấm vào từng món quà bên dưới để khám phá bí kíp sử dụng chuẩn bài nha!
+                    </p>
+                </div>
+
+                <!-- Thanh tiến độ khám phá -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200/80 mb-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-bold text-stone-700 flex items-center gap-1.5">
+                            <span>✨</span> Tiến độ khui quà
+                        </span>
+                        <span id="progress-label" class="text-sm font-extrabold text-xmasRed">
+                            Đã khám phá 0/6 món quà
+                        </span>
+                    </div>
+                    <div class="w-full h-3.5 bg-stone-100 rounded-full overflow-hidden p-0.5">
+                        <div id="progress-bar" class="h-full w-0 bg-gradient-to-r from-xmasRed via-xmasGold to-pineGreen rounded-full transition-all duration-500 ease-out"></div>
+                    </div>
+
+                    <!-- Thông báo chúc mừng khi mở đủ 6/6 món quà -->
+                    <div id="complete-banner" class="hidden mt-4 p-4 rounded-xl bg-gradient-to-r from-pineGreen/10 via-xmasGold/15 to-xmasRed/10 border border-xmasGold/50 text-center fade-in-up">
+                        <p id="complete-text" class="text-sm sm:text-base font-bold text-pineGreen">
+                            <!-- Nội dung chúc mừng chèn bằng JS -->
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Danh sách 6 thẻ quà tương tác -->
+                <div id="gifts-container" class="space-y-4">
+                    <!-- 6 thẻ quà sẽ được render bằng JS -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- PHẦN C: FOOTER -->
+        <footer class="relative z-10 mt-10 py-6 text-center border-t border-stone-200/70 bg-white/60 backdrop-blur-sm">
+            <p class="font-heading font-bold text-xmasRed text-base sm:text-lg">
+                From Mèo bý ẵn with love 🐾🎄 • Merry Christmas UMP!
+            </p>
+            <p class="text-xs text-stone-500 mt-1">
+                Chúc một mùa Giáng sinh thật ấm áp và an lành ✨
+            </p>
+        </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT: LOGIC XƯNG HÔ, THẺ QUÀ, TUYẾT RƠI & CONFETTI  -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. TRẠNG THÁI ỨNG DỤNG
+        const state = {
+            gender: null, // 'male' | 'female'
+            batch: null,  // 'y26' | 'senior'
+            discovered: new Set(),
+            hasCelebratedAll: false
+        };
+
+        // 2. DỮ LIỆU 6 MÓN QUÀ
+        const giftsData = [
+            {
+                id: 1,
+                emoji: '🐙',
+                badge: 'Quà 1',
+                title: 'Móc khóa hình con bạch tuộc',
+                subtitle: 'Linh vật đa nhiệm xả stress',
+                accentBg: 'bg-rose-50',
+                accentBorder: 'border-rose-200',
+                accentText: 'text-rose-700',
+                guide: "Bé bạch tuộc 8 xúc tu này là 'linh vật đa nhiệm' dành riêng cho {you} đó! Treo ngay vào balo, túi xách hay chùm chìa khóa để đi học và chạy sự kiện Hội sinh viên cho có bạn có bè. Mỗi khi deadline dí hay ôn thi căng thẳng tới mức ước mình có 'ba đầu sáu tay', {you} cứ bóp nhẹ bé bạch tuộc một cái để xả stress và nạp lại năng lượng tích cực nha!"
+            },
+            {
+                id: 2,
+                emoji: '🍏',
+                badge: 'Quà 2',
+                title: 'Móc khóa hình quả táo xanh có khóa kéo nhỏ',
+                subtitle: 'Chiếc túi thần kỳ mini',
+                accentBg: 'bg-emerald-50',
+                accentBorder: 'border-emerald-200',
+                accentText: 'text-emerald-700',
+                guide: "Dân gian có câu 'An apple a day keeps the doctor away', nhưng với dân UMP thì quả táo xanh này là 'chiếc túi thần kỳ' mini siêu tiện lợi! {You} hãy kéo chiếc khóa nhỏ xíu ra để cất gọn mấy món đồ dễ thất lạc như tiền lẻ gửi xe, tai nghe, dây buộc tóc, kẹp tăm... hoặc cất luôn mấy muộn phiền vào rồi kéo khóa lại cho nhẹ đầu nhé!"
+            },
+            {
+                id: 3,
+                emoji: '🫧',
+                badge: 'Quà 3',
+                title: 'Bộ 16 ống súc miệng thơm mát',
+                subtitle: 'Cứu tinh chuẩn y khoa • Tự tin giao tiếp',
+                accentBg: 'bg-sky-50',
+                accentBorder: 'border-sky-200',
+                accentText: 'text-sky-700',
+                guide: "Cứu tinh chuẩn y khoa cho những ngày học full tiết hay chạy chương trình Hội từ sáng đến tối! Cách dùng cực đơn giản: bẻ đầu ống, súc kỹ trong khoảng 30 giây rồi nhổ ra (không cần súc lại bằng nước). Lợi ích sức khỏe: giúp làm sạch mảng bám, diệt vi khuẩn gây hại, bảo vệ nướu, ngăn ngừa sâu răng và mang lại hơi thở thơm mát tức thì để {you} luôn tự tin giao tiếp cả ngày dài."
+            },
+            {
+                id: 4,
+                emoji: '🍬',
+                badge: 'Quà 4',
+                title: 'Hộp kẹo nhỏ ngọt ngào',
+                subtitle: 'Liều thuốc tăng đường huyết cấp tốc',
+                accentBg: 'bg-amber-50',
+                accentBorder: 'border-amber-200',
+                accentText: 'text-amber-700',
+                guide: "'Liều thuốc tăng đường huyết' cấp tốc {me} chuẩn bị sẵn cho {you} nè! Mở hộp và thưởng thức ngay một viên mỗi khi tụt mood, buồn ngủ trong giờ giảng hay đang cày bài xuyên màn đêm. Một chút ngọt ngào sẽ giúp {you} tỉnh táo và vui vẻ hơn hẳn. (Mẹo nhỏ từ Mèo bý ẵn: ăn kẹo xong nhớ kết hợp với Quà 3 để răng miệng luôn khỏe đẹp nha!)"
+            },
+            {
+                id: 5,
+                emoji: '🏠',
+                badge: 'Quà 5',
+                title: 'Phong bì gấp hình ngôi nhà nhỏ',
+                subtitle: 'Góc bình yên trên bàn học',
+                accentBg: 'bg-orange-50',
+                accentBorder: 'border-orange-200',
+                accentText: 'text-orange-700',
+                guide: "Không chỉ là một chiếc phong bì bình thường đâu, {you} có thể khéo léo gấp lại thành một ngôi nhà mini siêu ấm áp để đặt trên góc bàn học đó! Mỗi khi học bài mệt mỏi, nhìn thấy ngôi nhà nhỏ xinh này, {me} hy vọng {you} sẽ luôn cảm thấy bình yên, ấm cúng và được tiếp thêm thật nhiều động lực trong mùa Giáng sinh này."
+            },
+            {
+                id: 6,
+                emoji: '🛁',
+                badge: 'Quà 6',
+                title: 'Viên sủi bồn tắm (Bath Bomb)',
+                subtitle: 'Spa thư giãn tại gia • Xả stress cực đã',
+                accentBg: 'bg-purple-50',
+                accentBorder: 'border-purple-200',
+                accentText: 'text-purple-700',
+                guide: "Liệu pháp spa mini mà {me} gửi gắm để {you} tự thưởng cho bản thân sau những ngày học tập và chạy chương trình Hội Sinh viên mệt nhoài! Nếu nhà có bồn tắm: thả em nó vào nước ấm, ngắm bọt sủi thơm lừng và ngâm mình thư giãn cực đã. Mẹo cực hay nếu {you} ở trọ hoặc KTX không có bồn tắm: chỉ cần bẻ nhỏ hoặc thả vào chậu nước ấm để ngâm chân trước khi ngủ — vừa thơm, mềm da, lại xả stress và giúp ngủ ngon hơn hẳn! (Lưu ý nhỏ: nhớ bảo quản nơi khô ráo, tránh ẩm trước khi dùng nha!)"
+            }
+        ];
+
+        // 3. HÀM XỬ LÝ XƯNG HÔ TỰ ĐỘNG
+        function getPronouns() {
+            if (state.batch === 'y26') {
+                if (state.gender === 'male') {
+                    return { me: 'tui', Me: 'Tui', you: 'ông', You: 'Ông' };
+                } else {
+                    return { me: 'tui', Me: 'Tui', you: 'bà', You: 'Bà' };
+                }
+            } else {
+                if (state.gender === 'male') {
+                    return { me: 'em', Me: 'Em', you: 'anh', You: 'Anh' };
+                } else {
+                    return { me: 'em', Me: 'Em', you: 'chị', You: 'Chị' };
+                }
+            }
+        }
+
+        function formatPronouns(text) {
+            const p = getPronouns();
+            return text
+                .replace(/\{me\}/g, p.me)
+                .replace(/\{Me\}/g, p.Me)
+                .replace(/\{you\}/g, p.you)
+                .replace(/\{You\}/g, p.You);
+        }
+
+        // 4. XỬ LÝ MÀN HÌNH KHẢO SÁT
+        const surveyBtns = document.querySelectorAll('.survey-btn');
+        const btnOpenGift = document.getElementById('btn-open-gift');
+        const surveyHint = document.getElementById('survey-hint');
+        const screenSurvey = document.getElementById('screen-survey');
+        const screenMain = document.getElementById('screen-main');
+
+        surveyBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const group = btn.dataset.group;
+                const value = btn.dataset.value;
+                state[group] = value;
+
+                // Cập nhật style nút được chọn trong cùng nhóm
+                document.querySelectorAll(`.survey-btn[data-group="${group}"]`).forEach(b => {
+                    b.classList.remove('border-xmasRed', 'bg-xmasRed/10', 'text-xmasRed', 'ring-2', 'ring-xmasRed/20');
+                    b.classList.add('border-stone-200', 'bg-white', 'text-stone-700');
+                });
+                btn.classList.remove('border-stone-200', 'bg-white', 'text-stone-700');
+                btn.classList.add('border-xmasRed', 'bg-xmasRed/10', 'text-xmasRed', 'ring-2', 'ring-xmasRed/20');
+
+                // Kiểm tra đã chọn đủ 2 câu chưa
+                if (state.gender && state.batch) {
+                    btnOpenGift.disabled = false;
+                    btnOpenGift.classList.remove('bg-stone-300', 'cursor-not-allowed');
+                    btnOpenGift.classList.add('bg-gradient-to-r', 'from-xmasRed', 'to-red-600', 'hover:from-red-700', 'hover:to-xmasRedDark', 'hover:shadow-lg', 'hover:-translate-y-0.5', 'active:scale-95', 'cursor-pointer');
+                    surveyHint.textContent = "Sẵn sàng rồi! Bấm mở quà thôi nào 🎄✨";
+                    surveyHint.classList.remove('text-stone-400');
+                    surveyHint.classList.add('text-pineGreen', 'font-semibold');
+                }
+            });
+        });
+
+        // Mở quà -> Chuyển sang Màn hình 2
+        btnOpenGift.addEventListener('click', () => {
+            if (!state.gender || !state.batch) return;
+
+            renderMainContent();
+            screenSurvey.classList.add('hidden');
+            screenMain.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Bắn pháo giấy chào mừng
+            launchConfetti(90);
+        });
+
+        // Nút Đổi xưng hô
+        document.getElementById('btn-change-pronoun').addEventListener('click', () => {
+            screenMain.classList.add('hidden');
+            screenSurvey.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 5. RENDER NỘI DUNG MÀN HÌNH 2
+        function renderMainContent() {
+            // Render lời chúc Giáng sinh
+            const greetingTemplate = "Cảm ơn {you} vì đã nhận được món quà dễ thương từ Mèo bý ẵn. Mong rằng {you} sẽ cảm thấy vui vì món quà nhỏ này. Chúc {you} sẽ luôn hạnh phúc, luôn vui vẻ, học thật giỏi và thật rực rỡ trong hành trình của mình tại UMP và xa hơn nữaaa. Merry Christmas !!!!!";
+            document.getElementById('greeting-text').textContent = formatPronouns(greetingTemplate);
+
+            // Render 6 thẻ quà
+            const container = document.getElementById('gifts-container');
+            container.innerHTML = '';
+
+            giftsData.forEach(gift => {
+                const isDiscovered = state.discovered.has(gift.id);
+                const card = document.createElement('div');
+                card.className = `gift-card bg-white rounded-2xl border-2 transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer ${isDiscovered ? 'border-pineGreen/40 open' : 'border-stone-200/90 hover:border-xmasRed/40'}`;
+                card.dataset.id = gift.id;
+
+                card.innerHTML = `
+                    <div class="p-4 sm:p-5 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 sm:gap-4">
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${gift.accentBg} border ${gift.accentBorder} flex items-center justify-center text-3xl sm:text-4xl shrink-0 shadow-inner">
+                                ${gift.emoji}
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-0.5">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${gift.accentBg} ${gift.accentText}">
+                                        ${gift.badge}
+                                    </span>
+                                    <span class="status-badge text-xs font-bold ${isDiscovered ? 'text-pineGreen' : 'text-xmasRed'}">
+                                        ${isDiscovered ? '✓ Đã mở' : '🎁 Bấm để xem'}
+                                    </span>
+                                </div>
+                                <h3 class="font-heading font-bold text-lg sm:text-xl text-stone-800 leading-snug">
+                                    ${gift.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-stone-500 font-medium">
+                                    ${gift.subtitle}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="chevron-icon w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center text-stone-500 shrink-0 transition-transform duration-300 ${isDiscovered ? 'rotate-180 bg-pineGreen/10 text-pineGreen' : ''}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="gift-content">
+                        <div class="gift-content-inner">
+                            <div class="px-4 sm:px-5 pb-5 pt-1">
+                                <div class="p-4 rounded-xl ${gift.accentBg}/70 border ${gift.accentBorder} text-stone-700 text-sm sm:text-base leading-relaxed font-medium">
+                                    <span class="font-bold ${gift.accentText} block mb-1">📖 Hướng dẫn sử dụng:</span>
+                                    ${formatPronouns(gift.guide)}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => toggleGiftCard(card, gift.id));
+                container.appendChild(card);
+            });
+
+            updateProgress();
+        }
+
+        function toggleGiftCard(card, giftId) {
+            const isOpen = card.classList.toggle('open');
+            const chevron = card.querySelector('.chevron-icon');
+            const statusBadge = card.querySelector('.status-badge');
+
+            if (isOpen) {
+                chevron.classList.add('rotate-180', 'bg-pineGreen/10', 'text-pineGreen');
+            } else {
+                chevron.classList.remove('rotate-180', 'bg-pineGreen/10', 'text-pineGreen');
+            }
+
+            // Đánh dấu đã khám phá
+            if (!state.discovered.has(giftId)) {
+                state.discovered.add(giftId);
+                card.classList.remove('border-stone-200/90', 'hover:border-xmasRed/40');
+                card.classList.add('border-pineGreen/40');
+                statusBadge.textContent = '✓ Đã mở';
+                statusBadge.classList.remove('text-xmasRed');
+                statusBadge.classList.add('text-pineGreen');
+                launchConfetti(45);
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const count = state.discovered.size;
+            const total = giftsData.length;
+            const percent = (count / total) * 100;
+
+            document.getElementById('progress-label').textContent = `Đã khám phá ${count}/${total} món quà`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            const completeBanner = document.getElementById('complete-banner');
+            const completeText = document.getElementById('complete-text');
+
+            if (count === total) {
+                completeText.textContent = formatPronouns(`🎉 Woohoo! {You} đã khám phá đủ ${total}/${total} bí kíp sử dụng quà từ Mèo bý ẵn rồi nè! Chúc {you} một mùa Giáng sinh thật rực rỡ, thư giãn và ấm áp nha 🎄🐾✨`);
+                completeBanner.classList.remove('hidden');
+
+                if (!state.hasCelebratedAll) {
+                    state.hasCelebratedAll = true;
+                    launchConfetti(140);
+                }
+            } else {
+                completeBanner.classList.add('hidden');
+            }
+        }
+
+        // 6. HIỆU ỨNG TUYẾT RƠI NHẸ NHÀNG (CANVAS)
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let snowflakes = [];
+
+        function resizeSnowCanvas() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes() {
+            const count = Math.min(60, Math.floor(window.innerWidth / 22));
+            snowflakes = [];
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    radius: Math.random() * 3 + 1.5,
+                    speedY: Math.random() * 0.8 + 0.35,
+                    speedX: Math.random() * 0.6 - 0.3,
+                    opacity: Math.random() * 0.55 + 0.25
+                });
+            }
+        }
+
+        function animateSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            snowflakes.forEach(flake => {
+                snowCtx.beginPath();
+                snowCtx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(198, 40, 40, ${flake.opacity * 0.12})`; // ánh ấm nhẹ
+                snowCtx.fill();
+
+                snowCtx.beginPath();
+                snowCtx.arc(flake.x, flake.y, flake.radius * 0.85, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(255, 255, 255, ${flake.opacity + 0.2})`;
+                snowCtx.shadowColor = 'rgba(249, 168, 37, 0.35)';
+                snowCtx.shadowBlur = 4;
+                snowCtx.fill();
+
+                flake.y += flake.speedY;
+                flake.x += flake.speedX + Math.sin(flake.y * 0.01) * 0.2;
+
+                if (flake.y > snowCanvas.height + 5) {
+                    flake.y = -5;
+                    flake.x = Math.random() * snowCanvas.width;
+                }
+                if (flake.x > snowCanvas.width + 5) flake.x = -5;
+                if (flake.x < -5) flake.x = snowCanvas.width + 5;
+            });
+            requestAnimationFrame(animateSnow);
+        }
+
+        // 7. HIỆU ỨNG PHÁO GIẤY (CONFETTI)
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiAnimating = false;
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function launchConfetti(amount = 100) {
+            const colors = ['#C62828', '#1B5E20', '#F9A825', '#FF8A80', '#FFFFFF', '#4CAF50'];
+            for (let i = 0; i < amount; i++) {
+                confettiPieces.push({
+                    x: confettiCanvas.width / 2 + (Math.random() - 0.5) * 200,
+                    y: confettiCanvas.height * 0.45 + (Math.random() - 0.5) * 80,
+                    w: Math.random() * 9 + 5,
+                    h: Math.random() * 5 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 0.85) * 14 - 2,
+                    gravity: 0.28,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 12,
+                    opacity: 1
+                });
+            }
+            if (!confettiAnimating) {
+                confettiAnimating = true;
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiPieces.forEach((p, index) => {
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.985;
+                p.rotation += p.rotationSpeed;
+                if (p.y > confettiCanvas.height * 0.75) {
+                    p.opacity -= 0.025;
+                }
+
+                confettiCtx.save();
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.rotation * Math.PI) / 180);
+                confettiCtx.globalAlpha = Math.max(0, p.opacity);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                confettiCtx.restore();
+            });
+
+            confettiPieces = confettiPieces.filter(p => p.opacity > 0 && p.y < confettiCanvas.height + 30);
+
+            if (confettiPieces.length > 0) {
+                requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimating = false;
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        // Khởi chạy khi tải trang xong
+        window.onload = function () {
+            resizeSnowCanvas();
+            resizeConfettiCanvas();
+            createSnowflakes();
+            animateSnow();
+        };
+
+        window.addEventListener('resize', () => {
+            resizeSnowCanvas();
+            resizeConfettiCanvas();
+            createSnowflakes();
+        });
+    </script>
+</body>
+</html>
